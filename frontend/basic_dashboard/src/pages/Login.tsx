@@ -1,17 +1,14 @@
 import type { SyntheticEvent } from "react";
+import { useAuth } from "../contexts/AuthContext";
 
-interface LoginProps {
-  onLogin: () => void;
-};
 
-const Login = ({ onLogin }: LoginProps) => {
+
+const Login = () => {
+  const { login } = useAuth()
 
   const onSubmit = (e: SyntheticEvent) => { 
-
-    console.log("in onSubmit in Login Comp")
     e.preventDefault();
-
-    onLogin();
+    login()
   }
 
   return (

@@ -1,5 +1,4 @@
-import { useState } from 'react'
-
+import { type ReactNode } from 'react';
 import { HashRouter, Routes, Route } from 'react-router-dom';
 
 // Pages to import
@@ -8,40 +7,25 @@ import Login from './pages/Login';
 import Users from './pages/Users';
 import PublicRoute from './components/routes/PublicRoute';
 import PrivateRoute from './components/routes/PrivateRoute';
+import { AuthProvider } from './contexts/AuthContext';
 
 
 const App = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false); // Assume user is not 
-
-  const handleLogin = () => setIsAuthenticated(true);
-  const handleLogout = () => setIsAuthenticated(false);
+  const createPrivateRoute = (child: ReactNode) => <PrivateRoute>{child}</PrivateRoute>
+  const createPublicRoute = (child: ReactNode) => <PublicRoute>{child}</PublicRoute>
 
   return (
     <div>
-      <HashRouter>
-        <Routes>
-          <Route index element={
-            <PublicRoute isAuthenticated={isAuthenticated}>
-              <Login onLogin={handleLogin} />
-            </PublicRoute>} />
-
-          <Route path='/login' element={
-            <PublicRoute isAuthenticated={isAuthenticated}>
-              <Login onLogin={handleLogin} />
-            </PublicRoute>}
-          />
-          <Route path='/dashboard' element={
-            <PrivateRoute isAuthenticated={isAuthenticated}>
-              <Dashboard onLogout={handleLogout} />
-            </PrivateRoute>}
-          />
-          <Route path='/users' element={
-            <PrivateRoute isAuthenticated={isAuthenticated}>
-              <Users onLogout={handleLogout} />
-            </PrivateRoute>}
-          />
-        </Routes>
-      </HashRouter>
+      <AuthProvider>
+        <HashRouter>
+          <Routes>
+            <Route index element={createPublicRoute(<Login/>)} />
+            <Route path='/login' element={createPublicRoute(<Login/>)} />
+            <Route path='/dashboard' element={createPrivateRoute(<Dashboard/>)} />
+            <Route path='/users' element={createPrivateRoute(<Users/>)} />
+          </Routes>
+        </HashRouter>
+      </AuthProvider>
     </div>
   );
 };

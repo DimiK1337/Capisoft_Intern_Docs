@@ -1,13 +1,12 @@
+import { useAuth } from "../contexts/AuthContext";
 
-interface UsersProps {
-  onLogout: () => void
-}
 
-const Users = ({ onLogout }: UsersProps) => {
+const Users = () => {
+  const { logout } = useAuth()
   return (
     <div>
       <h1>Users</h1>
-      <button onClick={onLogout}>logout</button>
+      <button onClick={logout}>logout</button>
     </div>
   );
 }

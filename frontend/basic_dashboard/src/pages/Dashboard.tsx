@@ -1,13 +1,13 @@
+import { useAuth } from "../contexts/AuthContext";
 
-interface DashboardProps {
-  onLogout: () => void
-}
 
-const Dashboard = ({ onLogout }: DashboardProps) => {
+
+const Dashboard = () => {
+  const { logout } = useAuth()
   return (
     <div>
       <h1>Dashboard</h1>
-      <button onClick={onLogout}>Logout</button>
+      <button onClick={logout}>Logout</button>
     </div>
   );
 }

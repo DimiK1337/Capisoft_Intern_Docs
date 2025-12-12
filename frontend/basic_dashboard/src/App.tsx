@@ -12,7 +12,7 @@ import PublicRoute from "./components/routes/PublicRoute";
 import PrivateRoute from "./components/routes/PrivateRoute";
 
 import Login from "./pages/Login";
-import PrettyPageLayout from "./pages/PrettyPageLayout";
+import PrettyPageLayout from "./pages/general_layout/PrettyPageLayout";
 // later you can replace these with real components:
 import { Text } from "@chakra-ui/react";
 

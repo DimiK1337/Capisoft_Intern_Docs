@@ -25,6 +25,7 @@ import {
   Icon,
   Spacer,
 } from "@chakra-ui/react";
+import { useAuth } from "@/contexts/AuthContext";
 
 // ---------------- Sidebar ----------------
 
@@ -67,6 +68,8 @@ const NAV_ROUTES: Record<NavKey, string> = {
 const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+
+  const { logout } = useAuth()
 
   // This function exists for demo purpose and to ensure the user doesn't stray from the actually implemented paths
   const handleOnNavClick = (path: string) => {
@@ -137,6 +140,7 @@ const Sidebar = () => {
         _hover={{ bg: "gray.100" }}
         px={4}
         py={5}
+        onClick={() => logout()}
       >
         <HStack gap={3}>
           <Icon as={HiArrowLeftStartOnRectangle} boxSize={5} />
@@ -214,7 +218,7 @@ const PrettyPageLayout = ({ title, children }: DashboardLayoutProps) => {
         <TopBar title={title} />
 
         {/* Main content area */}
-        <Box as="main" flex="1" p={8} bg="gray.50">
+        <Box as="main" flex="1" p={8} bg="gray.50" color="black">
           {children}
         </Box>
       </Flex>

@@ -1,39 +1,73 @@
-import { type ReactNode } from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+// src/App.tsx
+import type { ReactNode } from "react";
+import {
+  HashRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
-// Pages to import
-import Dashboard from './pages/Dashboard';
-import Login from './pages/Login';
-import Users from './pages/Users';
-import PublicRoute from './components/routes/PublicRoute';
-import PrivateRoute from './components/routes/PrivateRoute';
-import { AuthProvider } from './contexts/AuthContext';
+import { AuthProvider } from "./contexts/AuthContext";
+import PublicRoute from "./components/routes/PublicRoute";
+import PrivateRoute from "./components/routes/PrivateRoute";
 
+import Login from "./pages/Login";
+import PrettyPageLayout from "./pages/PrettyPageLayout";
+// later you can replace these with real components:
+import { Text } from "@chakra-ui/react";
 
-import PrettyPageLayout from './pages/PrettyPageLayout';
+const createPrivateRoute = (child: ReactNode) => (
+  <PrivateRoute>{child}</PrivateRoute>
+);
 
+const createPublicRoute = (child: ReactNode) => (
+  <PublicRoute>{child}</PublicRoute>
+);
+
+// --- Pages using the shared layout ---
+
+const DashboardPage = () => (
+  <PrettyPageLayout title="Dashboard">
+    {/* TODO: real dashboard cards + charts here */}
+    <Text>Dashboard content goes here.</Text>
+  </PrettyPageLayout>
+);
+
+const ReviewsPage = () => (
+  <PrettyPageLayout title="Reviews">
+    {/* TODO: grid/list controls + product cards */}
+    <Text>Reviews grid content goes here.</Text>
+  </PrettyPageLayout>
+);
 
 const App = () => {
-  const createPrivateRoute = (child: ReactNode) => <PrivateRoute>{child}</PrivateRoute>
-  const createPublicRoute = (child: ReactNode) => <PublicRoute>{child}</PublicRoute>
-
-  /* return (
-    <div>
-      <AuthProvider>
-        <HashRouter>
-          <Routes>
-            <Route index element={createPublicRoute(<Login/>)} />
-            <Route path='/login' element={createPublicRoute(<Login/>)} />
-            <Route path='/users' element={createPrivateRoute(<Users/>)} />
-            <Route path='/dashboard' element={createPrivateRoute(<Dashboard/>)} />
-          </Routes>
-        </HashRouter>
-      </AuthProvider>
-    </div>
-  ); */
-
   return (
-    <PrettyPageLayout/>
+    <AuthProvider>
+      <HashRouter>
+        <Routes>
+          {/* redirect / → /dashboard */}
+          <Route index element={<Navigate to="/dashboard" replace />} />
+
+          {/* Login stays public */}
+          <Route
+            path="/login"
+            element={createPublicRoute(<Login />)}
+          />
+
+          {/* Protected routes */}
+          <Route
+            path="/dashboard"
+            element={createPrivateRoute(<DashboardPage />)}
+          />
+          <Route
+            path="/reviews"
+            element={createPrivateRoute(<ReviewsPage />)}
+          />
+
+          {/* you can add /reviews/list, /users, etc, later */}
+        </Routes>
+      </HashRouter>
+    </AuthProvider>
   );
 };
 

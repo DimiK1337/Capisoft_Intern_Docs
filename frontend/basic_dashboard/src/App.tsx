@@ -10,23 +10,30 @@ import PrivateRoute from './components/routes/PrivateRoute';
 import { AuthProvider } from './contexts/AuthContext';
 
 
+import PrettyPageLayout from './pages/PrettyPageLayout';
+
+
 const App = () => {
   const createPrivateRoute = (child: ReactNode) => <PrivateRoute>{child}</PrivateRoute>
   const createPublicRoute = (child: ReactNode) => <PublicRoute>{child}</PublicRoute>
 
-  return (
+  /* return (
     <div>
       <AuthProvider>
         <HashRouter>
           <Routes>
             <Route index element={createPublicRoute(<Login/>)} />
             <Route path='/login' element={createPublicRoute(<Login/>)} />
-            <Route path='/dashboard' element={createPrivateRoute(<Dashboard/>)} />
             <Route path='/users' element={createPrivateRoute(<Users/>)} />
+            <Route path='/dashboard' element={createPrivateRoute(<Dashboard/>)} />
           </Routes>
         </HashRouter>
       </AuthProvider>
     </div>
+  ); */
+
+  return (
+    <PrettyPageLayout/>
   );
 };
 

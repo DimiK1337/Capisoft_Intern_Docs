@@ -1,4 +1,15 @@
-:root {
+
+.urbanist-logo {
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+  font-size: 32px;
+}
+
+
+
+/* :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -66,3 +77,4 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+ */

@@ -204,12 +204,12 @@ const TopBar = ({ title }: TopBarProps) => {
 
 // ---------------- Main layout shell ----------------
 
-interface DashboardLayoutProps {
+interface PrettyPageLayoutProps {
   title: string;
   children: ReactNode;
 }
 
-const PrettyPageLayout = ({ title, children }: DashboardLayoutProps) => {
+const PrettyPageLayout = ({ title, children }: PrettyPageLayoutProps) => {
   return (
     <Flex bg="gray.100" minH="100vh">
       <Sidebar />

@@ -12,9 +12,11 @@ import PublicRoute from "./components/routes/PublicRoute";
 import PrivateRoute from "./components/routes/PrivateRoute";
 
 import Login from "./pages/Login";
+import ReviewsPage from "./pages/reviews/Reviews";
 import PrettyPageLayout from "./pages/general_layout/PrettyPageLayout";
 // later you can replace these with real components:
 import { Text } from "@chakra-ui/react";
+
 
 const createPrivateRoute = (child: ReactNode) => (
   <PrivateRoute>{child}</PrivateRoute>
@@ -33,12 +35,7 @@ const DashboardPage = () => (
   </PrettyPageLayout>
 );
 
-const ReviewsPage = () => (
-  <PrettyPageLayout title="Reviews">
-    {/* TODO: grid/list controls + product cards */}
-    <Text>Reviews grid content goes here.</Text>
-  </PrettyPageLayout>
-);
+
 
 const App = () => {
   return (
@@ -61,7 +58,7 @@ const App = () => {
           />
           <Route
             path="/reviews"
-            element={createPrivateRoute(<ReviewsPage />)}
+            element={createPrivateRoute(<ReviewsPage/>)}
           />
 
           {/* you can add /reviews/list, /users, etc, later */}

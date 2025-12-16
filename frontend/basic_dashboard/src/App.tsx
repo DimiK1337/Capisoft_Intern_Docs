@@ -13,10 +13,7 @@ import PrivateRoute from "./components/routes/PrivateRoute";
 
 import Login from "./pages/Login";
 import ReviewsPage from "./pages/reviews/Reviews";
-import PrettyPageLayout from "./pages/general_layout/PrettyPageLayout";
-// later you can replace these with real components:
-import { Text } from "@chakra-ui/react";
-
+import DashboardPage from "./pages/dashboard/Dashboard";
 
 const createPrivateRoute = (child: ReactNode) => (
   <PrivateRoute>{child}</PrivateRoute>
@@ -27,13 +24,6 @@ const createPublicRoute = (child: ReactNode) => (
 );
 
 // --- Pages using the shared layout ---
-
-const DashboardPage = () => (
-  <PrettyPageLayout title="Dashboard">
-    {/* TODO: real dashboard cards + charts here */}
-    <Text>Dashboard content goes here.</Text>
-  </PrettyPageLayout>
-);
 
 
 

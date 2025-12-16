@@ -11,8 +11,6 @@ import {
   Avatar
 } from "@chakra-ui/react";
 
-import PrettyPageLayout from "../general_layout/PrettyPageLayout";
-
 import {
   ResponsiveContainer,
   BarChart,
@@ -25,6 +23,11 @@ import {
   AreaChart,
   Area,
 } from "recharts";
+
+import { HiOutlineUser } from "react-icons/hi";
+
+// Custom Components
+import PrettyPageLayout from "../general_layout/PrettyPageLayout";
 
 
 // ---------------- Demo data ----------------
@@ -317,33 +320,28 @@ const DashboardPage: React.FC = () => {
               <VStack align="stretch" gap={3}>
                 {fakeSellers.map((seller) => (
                   <Flex key={seller.name} align="center">
-                    <Box
+                    <Flex
                       w="32px"
                       h="32px"
                       borderRadius="full"
                       bg="purple.100"
+                      align="center"
+                      justify="center"
                       mr={3}
-                    />
-                    <VStack
-                      align="flex-start"
-                      gap={0}
-                      flex="1"
                     >
-                      <Text fontSize="sm" fontWeight="medium">
-                        {seller.name}
-                      </Text>
-                      <Text fontSize="xs" color="gray.500">
-                        Company name
-                      </Text>
+                      <HiOutlineUser size={18} color="#7c3aed" />  {/* soft purple icon */}
+                    </Flex>
+
+                    <VStack align="flex-start" gap={0} flex="1">
+                      <Text fontSize="sm" fontWeight="medium">{seller.name}</Text>
+                      <Text fontSize="xs" color="gray.500">Company name</Text>
                     </VStack>
-                    <Text
-                      fontSize="sm"
-                      color="gray.600"
-                      whiteSpace="nowrap"
-                    >
+
+                    <Text fontSize="sm" color="gray.600" whiteSpace="nowrap">
                       Listing {seller.listing}
                     </Text>
                   </Flex>
+
                 ))}
               </VStack>
             </Box>
@@ -355,7 +353,7 @@ const DashboardPage: React.FC = () => {
               borderRadius="2xl"
               p={6}
               boxShadow="sm"
-              
+
             >
               <Flex align="center" mb={4}>
                 <Text fontSize="md" fontWeight="medium">
@@ -398,7 +396,7 @@ const DashboardPage: React.FC = () => {
                   direction="column"
                   ml="auto"
                   gap={3}
-                  w="50%"          // tweak this until it visually matches Figma
+                  w="50%"
                 >
                   <Box
                     bg="gray.100"
@@ -407,13 +405,14 @@ const DashboardPage: React.FC = () => {
                     py={2}
                     w="100%"
                   >
-                    <Text fontSize="xs" color="gray.500">
+                    <Text fontSize="xs" color="gray.500" textAlign="center">
                       Notices Reviewed:&nbsp;
                       <Text
                         as="span"
                         fontWeight="bold"
                         fontSize="sm"
                         color="gray.800"
+
                       >
                         23,353
                       </Text>

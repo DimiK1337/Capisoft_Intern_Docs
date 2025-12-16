@@ -239,7 +239,7 @@ const DashboardPage: React.FC = () => {
               Analytics
             </Text>
 
-            <Box w="100%" h="260px">
+            <Box w="100%" h="475px">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={analyticsData}
@@ -355,6 +355,7 @@ const DashboardPage: React.FC = () => {
               borderRadius="2xl"
               p={6}
               boxShadow="sm"
+              
             >
               <Flex align="center" mb={4}>
                 <Text fontSize="md" fontWeight="medium">
@@ -397,7 +398,7 @@ const DashboardPage: React.FC = () => {
                   direction="column"
                   ml="auto"
                   gap={3}
-                  w="100%"          // tweak this until it visually matches Figma
+                  w="50%"          // tweak this until it visually matches Figma
                 >
                   <Box
                     bg="gray.100"

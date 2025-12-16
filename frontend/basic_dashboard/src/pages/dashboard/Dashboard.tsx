@@ -8,7 +8,7 @@ import {
   SimpleGrid,
   Badge,
   Button,
-  Avatar  
+  Avatar
 } from "@chakra-ui/react";
 
 import PrettyPageLayout from "../general_layout/PrettyPageLayout";
@@ -239,17 +239,47 @@ const DashboardPage: React.FC = () => {
               Analytics
             </Text>
 
-            <Box w="100%" h="280px">
+            <Box w="100%" h="260px">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={analyticsData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="month" />
-                  <YAxis />
+                <BarChart
+                  data={analyticsData}
+                  margin={{ top: 30, right: 16, left: 0, bottom: 0 }} // reduce bottom space
+                >
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} />
+                  <YAxis tickLine={false} axisLine={false} />
                   <Tooltip />
-                  <Legend />
-                  <Bar dataKey="removed" name="Listings Removed" />
-                  <Bar dataKey="sent" name="Notices Sent" />
-                  <Bar dataKey="rejected" name="Notices Rejected" />
+
+                  {/* Legend sits near the top like in Figma */}
+                  <Legend
+                    verticalAlign="top"
+                    align="center"
+                    iconType="circle"
+                    wrapperStyle={{ paddingBottom: 12 }}
+                  />
+
+                  {/* Colored bars instead of black */}
+                  <Bar
+                    dataKey="removed"
+                    name="Listings Removed"
+                    fill="#a5b4fc"          // soft indigo
+                    barSize={18}
+                    radius={[4, 4, 0, 0]}
+                  />
+                  <Bar
+                    dataKey="sent"
+                    name="Notices Sent"
+                    fill="#6ee7b7"          // mint green
+                    barSize={18}
+                    radius={[4, 4, 0, 0]}
+                  />
+                  <Bar
+                    dataKey="rejected"
+                    name="Notices Rejected"
+                    fill="#fb7185"          // soft red
+                    barSize={18}
+                    radius={[4, 4, 0, 0]}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </Box>
